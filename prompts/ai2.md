@@ -1,4 +1,4 @@
-# AI 2: Gemini (GEMINI_HUVILBAR), 2026-12-20
+# AI 2: Gemini (2.5 Flash), 2026-12-20
 
 ## Prompt 1
 Энэ Python модульд орчин үеийн pytest тестүүд бич: зааг утгууд, алдааны замууд, parametrize ашигла. Спецификаци нь docstring-д бий. Модулийг "import calc" гэж импортло. Зөвхөн нэг test_calc.py файлын код өг.
