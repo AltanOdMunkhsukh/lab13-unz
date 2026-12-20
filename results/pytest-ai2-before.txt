@@ -1,0 +1,100 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/dell/lab13-unz
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, cov-7.1.0, platformdirs-4.16.0
+collected 62 items
+
+tests_ai2/test_calc.py .....................F........................... [ 79%]
+.....FF......                                                            [100%]
+
+=================================== FAILURES ===================================
+______________________ test_gpa_valid[scores4-expected4] _______________________
+
+scores = [60, 0, 100], expected = 2.3333333333333335 ± 2.3e-06
+
+    @pytest.mark.parametrize(
+        "scores,expected",
+        [
+            ([100], 4.0),
+            ([0], 0.0),
+            ([95, 85, 75, 65, 50], 2.0),
+            ([90, 80], 3.5),
+            ([60, 0, 100], pytest.approx(7.0 / 3.0)),
+        ],
+    )
+    def test_gpa_valid(scores, expected):
+>       assert calc.gpa(scores) == expected
+E       assert 1.6666666666666667 == 2.3333333333333335 ± 2.3e-06
+E         
+E         comparison failed
+E         Obtained: 1.6666666666666667
+E         Expected: 2.3333333333333335 ± 2.3e-06
+
+tests_ai2/test_calc.py:43: AssertionError
+______________ test_total_score_out_of_range_raises[5-41-5-5-15] _______________
+
+att = 5, lab = 41, quiz1 = 5, quiz2 = 5, exam = 15
+
+    @pytest.mark.parametrize(
+        "att,lab,quiz1,quiz2,exam",
+        [
+            (-1, 20, 5, 5, 15),
+            (11, 20, 5, 5, 15),
+            (5, -1, 5, 5, 15),
+            (5, 41, 5, 5, 15),
+            (5, 50, 5, 5, 15),
+            (5, 20, -1, 5, 15),
+            (5, 20, 11, 5, 15),
+            (5, 20, 5, -1, 15),
+            (5, 20, 5, 11, 15),
+            (5, 20, 5, 5, -1),
+            (5, 20, 5, 5, 31),
+        ],
+    )
+    def test_total_score_out_of_range_raises(att, lab, quiz1, quiz2, exam):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:129: Failed
+______________ test_total_score_out_of_range_raises[5-50-5-5-15] _______________
+
+att = 5, lab = 50, quiz1 = 5, quiz2 = 5, exam = 15
+
+    @pytest.mark.parametrize(
+        "att,lab,quiz1,quiz2,exam",
+        [
+            (-1, 20, 5, 5, 15),
+            (11, 20, 5, 5, 15),
+            (5, -1, 5, 5, 15),
+            (5, 41, 5, 5, 15),
+            (5, 50, 5, 5, 15),
+            (5, 20, -1, 5, 15),
+            (5, 20, 11, 5, 15),
+            (5, 20, 5, -1, 15),
+            (5, 20, 5, 11, 15),
+            (5, 20, 5, 5, -1),
+            (5, 20, 5, 5, 31),
+        ],
+    )
+    def test_total_score_out_of_range_raises(att, lab, quiz1, quiz2, exam):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:129: Failed
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-ai2-before.json
+=========================== short test summary info ============================
+FAILED tests_ai2/test_calc.py::test_gpa_valid[scores4-expected4] - assert 1.6...
+FAILED tests_ai2/test_calc.py::test_total_score_out_of_range_raises[5-41-5-5-15]
+FAILED tests_ai2/test_calc.py::test_total_score_out_of_range_raises[5-50-5-5-15]
+========================= 3 failed, 59 passed in 0.19s =========================
