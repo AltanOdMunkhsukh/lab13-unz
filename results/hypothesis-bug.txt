@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/dell/lab13-unz
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, cov-7.1.0, platformdirs-4.16.0
+collected 16 items
+
+tests_hypothesis/test_properties.py ............F...                     [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_total_score_rejects_bad_lab _______________________
+
+    @given(bad=out_of_range(LIMITS["lab"]), parts=valid_parts())
+>   def test_total_score_rejects_bad_lab(bad, parts):
+                   ^^^
+
+tests_hypothesis/test_properties.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests_hypothesis/test_properties.py:128: in test_total_score_rejects_bad_lab
+    check_rejects("lab", bad, parts)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+field = 'lab', bad = 41
+parts = {'att': 0, 'exam': 0, 'lab': 41, 'quiz1': 0, ...}
+
+    def check_rejects(field, bad, parts):
+        parts = dict(parts, **{field: bad})
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+E       Failing test case: test_total_score_rejects_bad_lab(
+E           bad=41,
+E           parts={'att': 0,
+E               'lab': 0,
+E               'quiz1': 0,
+E               'quiz2': 0,
+E               'exam': 0},  # or any other generated value
+E       )
+E       Explanation:
+E           These lines were always and only run by failing test cases:
+E               /home/dell/lab13-unz/calc.py:64
+
+tests_hypothesis/test_properties.py:117: Failed
+================================== Hypothesis ==================================
+`git apply .hypothesis/patches/2026-12-20--787fa86d.patch` to add failing test cases to your code.
+=========================== short test summary info ============================
+FAILED tests_hypothesis/test_properties.py::test_total_score_rejects_bad_lab
+========================= 1 failed, 15 passed in 1.06s =========================
