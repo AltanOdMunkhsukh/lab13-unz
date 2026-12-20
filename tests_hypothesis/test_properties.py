@@ -1,6 +1,6 @@
 """Лаб 13, Хэсэг B: calc.py-гийн шинж чанарт суурилсан (Hypothesis) тестүүд."""
 import pytest
-from hypothesis import given, strategies as st
+from hypothesis import example, given, strategies as st
 
 import calc
 
@@ -123,7 +123,9 @@ def test_total_score_rejects_bad_att(bad, parts):
     check_rejects("att", bad, parts)
 
 
+@pytest.mark.xfail(strict=True, reason="calc.py: lab > 50 үед л ValueError, спекээр > 40 байх ёстой")
 @given(bad=out_of_range(LIMITS["lab"]), parts=valid_parts())
+@example(bad=41, parts={"att": 0, "lab": 0, "quiz1": 0, "quiz2": 0, "exam": 0})
 def test_total_score_rejects_bad_lab(bad, parts):
     check_rejects("lab", bad, parts)
 
