@@ -128,3 +128,82 @@ def test_total_score_boundaries(att, lab, quiz1, quiz2, exam, expected):
 def test_total_score_out_of_range_raises(att, lab, quiz1, quiz2, exam):
     with pytest.raises(ValueError):
         calc.total_score(att, lab, quiz1, quiz2, exam)
+
+
+@pytest.mark.parametrize(
+    "score,expected",
+    [
+        (59.999, "F"),
+        (69.999, "D"),
+        (79.999, "C"),
+        (89.999, "B"),
+    ],
+)
+def test_letter_grade_spec_upper_edges(score, expected):
+    assert calc.letter_grade(score) == expected
+
+
+@pytest.mark.parametrize(
+    "gpa_val,credits,has_violation,expected",
+    [
+        (3.8, 12, False, 70),
+        (3.4, 15, False, 70),
+        (3.0, 12, False, 50),
+        (3.0, 15, False, 50),
+        (3.8, 0, False, 50),
+        (3.4, 0, False, 50),
+        (2.999, 15, False, 0),
+        (3.399, 12, False, 50),
+        (3.799, 15, False, 70),
+    ],
+)
+def test_scholarship_spec_combinations(gpa_val, credits, has_violation, expected):
+    assert calc.scholarship(gpa_val, credits, has_violation) == expected
+
+
+@pytest.mark.parametrize(
+    "gpa_val,credits,has_violation",
+    [
+        (3.5, -0.01, False),
+        (4.0, -1, True),
+        (-1, 15, False),
+        (5.0, 15, False),
+    ],
+)
+def test_scholarship_spec_error_paths(gpa_val, credits, has_violation):
+    with pytest.raises(ValueError):
+        calc.scholarship(gpa_val, credits, has_violation)
+
+
+@pytest.mark.parametrize(
+    "att,lab,quiz1,quiz2,exam",
+    [
+        (10, 40, 10, 10, 30),
+        (0, 0, 0, 0, 0),
+        (10, 40, 0, 0, 0),
+        (0, 0, 10, 10, 30),
+    ],
+)
+def test_total_score_spec_bounds_and_range_oracle(att, lab, quiz1, quiz2, exam):
+    total = calc.total_score(att, lab, quiz1, quiz2, exam)
+    assert 0 <= total <= 100
+
+
+@pytest.mark.parametrize(
+    "att,lab,quiz1,quiz2,exam",
+    [
+        (-0.01, 20, 5, 5, 15),
+        (10.01, 20, 5, 5, 15),
+        (5, -0.01, 5, 5, 15),
+        pytest.param(5, 40.01, 5, 5, 15, marks=pytest.mark.xfail(strict=True, reason="calc.py: lab > 50 үед л ValueError, спекээр 0-40")),
+        (5, 20, -0.01, 5, 15),
+        (5, 20, 10.01, 5, 15),
+        (5, 20, 5, -0.01, 15),
+        (5, 20, 5, 10.01, 15),
+        (5, 20, 5, 5, -0.01),
+        (5, 20, 5, 5, 30.01),
+    ],
+)
+def test_total_score_spec_error_paths(att, lab, quiz1, quiz2, exam):
+    with pytest.raises(ValueError):
+        calc.total_score(att, lab, quiz1, quiz2, exam)

@@ -1,0 +1,68 @@
+........................................................................ [ 72%]
+..................FFF.......                                             [100%]
+=================================== FAILURES ===================================
+__________ test_total_score_lab_exceeds_specification[0-40.01-0-0-0] ___________
+
+att = 0, lab = 40.01, quiz1 = 0, quiz2 = 0, exam = 0
+
+    @pytest.mark.parametrize(
+        "att, lab, quiz1, quiz2, exam",
+        [
+            (0, 40.01, 0, 0, 0),
+            (0, 41, 0, 0, 0),
+            (0, 50, 0, 0, 0),
+        ],
+    )
+    def test_total_score_lab_exceeds_specification(
+        att, lab, quiz1, quiz2, exam
+    ):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:246: Failed
+____________ test_total_score_lab_exceeds_specification[0-41-0-0-0] ____________
+
+att = 0, lab = 41, quiz1 = 0, quiz2 = 0, exam = 0
+
+    @pytest.mark.parametrize(
+        "att, lab, quiz1, quiz2, exam",
+        [
+            (0, 40.01, 0, 0, 0),
+            (0, 41, 0, 0, 0),
+            (0, 50, 0, 0, 0),
+        ],
+    )
+    def test_total_score_lab_exceeds_specification(
+        att, lab, quiz1, quiz2, exam
+    ):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:246: Failed
+____________ test_total_score_lab_exceeds_specification[0-50-0-0-0] ____________
+
+att = 0, lab = 50, quiz1 = 0, quiz2 = 0, exam = 0
+
+    @pytest.mark.parametrize(
+        "att, lab, quiz1, quiz2, exam",
+        [
+            (0, 40.01, 0, 0, 0),
+            (0, 41, 0, 0, 0),
+            (0, 50, 0, 0, 0),
+        ],
+    )
+    def test_total_score_lab_exceeds_specification(
+        att, lab, quiz1, quiz2, exam
+    ):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:246: Failed
+=========================== short test summary info ============================
+FAILED tests_ai1/test_calc.py::test_total_score_lab_exceeds_specification[0-40.01-0-0-0]
+FAILED tests_ai1/test_calc.py::test_total_score_lab_exceeds_specification[0-41-0-0-0]
+FAILED tests_ai1/test_calc.py::test_total_score_lab_exceeds_specification[0-50-0-0-0]
+3 failed, 97 passed in 0.22s

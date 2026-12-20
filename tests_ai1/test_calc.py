@@ -168,3 +168,109 @@ def test_total_score_always_within_range(
 ):
     result = calc.total_score(att, lab, quiz1, quiz2, exam)
     assert 0 <= result <= 100
+
+# ==================== letter_grade: additional boundaries ====================
+
+@pytest.mark.parametrize(
+    "score, expected",
+    [
+        (0.01, "F"),
+        (59.98, "F"),
+        (60.01, "D"),
+        (69.98, "D"),
+        (70.01, "C"),
+        (79.98, "C"),
+        (80.01, "B"),
+        (89.98, "B"),
+        (90.01, "A"),
+        (99.99, "A"),
+    ],
+)
+def test_letter_grade_additional_boundaries(score, expected):
+    assert calc.letter_grade(score) == expected
+
+
+# ==================== gpa: additional boundaries ====================
+
+@pytest.mark.parametrize(
+    "scores, expected",
+    [
+        ([89.99], 3.0),
+        ([79.99], 2.0),
+        ([69.99], 1.0),
+        ([59.99], 0.0),
+        ([90, 89.99], 3.5),
+        ([60, 59.99], 0.5),
+    ],
+)
+def test_gpa_additional_boundaries(scores, expected):
+    assert calc.gpa(scores) == pytest.approx(expected)
+
+
+# ==================== scholarship: additional boundaries ====================
+
+@pytest.mark.parametrize(
+    "gpa_val, credits, violation, expected",
+    [
+        (3.79, 15, False, 70),
+        (3.80, 14, False, 70),
+        (3.80, 15, False, 100),
+        (3.39, 12, False, 50),
+        (3.40, 11, False, 50),
+        (3.40, 12, False, 70),
+        (2.99, 30, False, 0),
+        (3.00, 0, False, 50),
+        (3.00, 12, False, 50),
+        (3.99, 15, True, 0),
+    ],
+)
+def test_scholarship_threshold_boundaries(
+    gpa_val, credits, violation, expected
+):
+    assert calc.scholarship(gpa_val, credits, violation) == expected
+
+
+# ==================== total_score: specification boundaries ====================
+
+@pytest.mark.parametrize(
+    "att, lab, quiz1, quiz2, exam",
+    [
+        (0, 40.01, 0, 0, 0),
+        (0, 41, 0, 0, 0),
+        (0, 50, 0, 0, 0),
+    ],
+)
+@pytest.mark.xfail(strict=True, reason="calc.py: lab > 50 үед л ValueError, спекээр 0-40")
+def test_total_score_lab_exceeds_specification(
+    att, lab, quiz1, quiz2, exam
+):
+    with pytest.raises(ValueError):
+        calc.total_score(att, lab, quiz1, quiz2, exam)
+
+
+# ==================== total_score: decimal boundaries ====================
+
+@pytest.mark.parametrize(
+    "att, lab, quiz1, quiz2, exam, expected",
+    [
+        (0.01, 0, 0, 0, 0, 0.01),
+        (9.99, 0, 0, 0, 0, 9.99),
+        (0, 39.99, 0, 0, 0, 39.99),
+        (0, 0, 9.99, 0, 0, 9.99),
+        (0, 0, 0, 9.99, 0, 9.99),
+        (0, 0, 0, 0, 29.99, 29.99),
+    ],
+)
+def test_total_score_decimal_boundaries(
+    att, lab, quiz1, quiz2, exam, expected
+):
+    assert calc.total_score(att, lab, quiz1, quiz2, exam) == pytest.approx(expected)
+
+
+# ==================== total_score: maximum specification limit ====================
+
+def test_total_score_maximum_allowed_values():
+    result = calc.total_score(10, 40, 10, 10, 30)
+
+    assert result == 100
+    assert result <= 100

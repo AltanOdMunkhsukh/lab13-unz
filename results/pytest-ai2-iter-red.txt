@@ -1,0 +1,31 @@
+......................................................xx................ [ 77%]
+..............F......                                                    [100%]
+=================================== FAILURES ===================================
+______________ test_total_score_spec_error_paths[5-40.01-5-5-15] _______________
+
+att = 5, lab = 40.01, quiz1 = 5, quiz2 = 5, exam = 15
+
+    @pytest.mark.parametrize(
+        "att,lab,quiz1,quiz2,exam",
+        [
+            (-0.01, 20, 5, 5, 15),
+            (10.01, 20, 5, 5, 15),
+            (5, -0.01, 5, 5, 15),
+            (5, 40.01, 5, 5, 15),
+            (5, 20, -0.01, 5, 15),
+            (5, 20, 10.01, 5, 15),
+            (5, 20, 5, -0.01, 15),
+            (5, 20, 5, 10.01, 15),
+            (5, 20, 5, 5, -0.01),
+            (5, 20, 5, 5, 30.01),
+        ],
+    )
+    def test_total_score_spec_error_paths(att, lab, quiz1, quiz2, exam):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:208: Failed
+=========================== short test summary info ============================
+FAILED tests_ai2/test_calc.py::test_total_score_spec_error_paths[5-40.01-5-5-15]
+1 failed, 90 passed, 2 xfailed in 0.21s
